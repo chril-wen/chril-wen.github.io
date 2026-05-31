@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <title>
+  优化器 · Chril
+</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+
+
+
+<meta name="author" content="Chril">
+<meta name="description" content="
+
+  基础 - 梯度下降法
+  
+    
+    Link to heading
+  
+
+
+设定学习率，参数沿梯度反方向移动
+
+三种形式
+BGD(batch)：所有样本
+SGD(stochastic)：单个样本
+MBGD(mini-batch)：小部分样本，设定batch_size
+方法
+step1：求导求梯度
+step2：求梯度平均值
+step3：更新参数
+优缺点
+
+优点
+算法简洁，学习率设定得到可以收敛到全局最优点或局部最优点
+缺点
+对学习率敏感：过小收敛速度慢，过大会越过
+迭代过程不变，算法卡在鞍点
+
+误判，提前结束迭代，进入局部最小值
+==主要是对梯度和学习率的改变==，因此优化主要就是针对这两个方面
+
+
+
+
+  优化
+  
+    
+    Link to heading
+  
+
+
+  梯度
+  
+    
+    Link to heading
+  
+
+
+  a. 动量Momentum
+  
+    
+    Link to heading
+  
+
+
+让参数具有惯性
+
+优点
+在正确的方向加速收敛
+跳出局部最小值
+对比
+
+不带动量的传统梯度下降
+
+因为x1和x2系数不同，因此梯度值相差一个量级，因此x2更新幅度会大于x1
+
+结果：x2收敛快得多，x1过慢
+同上，提高学习率
+
+带动量的传统梯度下降
+
+
+
+==结果：动量会自动调整更新的幅度，不会过快，也不会过慢==
+
+
+
+
+  学习率
+  
+    
+    Link to heading
+  
+
+
+  a. Adagrad - 自适应学习率优化算法
+  
+    
+    Link to heading
+  
+
+
+思想 - 对不同的参数设置不同的学习率
+
+核心思想就是如果梯度一直很大，则学习率就小一点，反之亦然
+
+
+  b. RMSProp - root mean square propagation 均方根传播
+  
+    
+    Link to heading
+  
+
+
+在adagrad基础进一步优化，多了一个衰减系数来调整学习率，类似==动量==的思想
+
+
+
+  终极 - Adam
+  
+    
+    Link to heading
+  
+
+
+思想
+对梯度和学习率的优化做了一个整合
+
+
+">
+<meta name="keywords" content="blog,developer,personal">
+
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="优化器">
+	<meta name="twitter:description" content="基础 - 梯度下降法 Link to heading 设定学习率，参数沿梯度反方向移动 三种形式 BGD(batch)：所有样本 SGD(stochastic)：单个样本 MBGD(mini-batch)：小部分样本，设定batch_size 方法 step1：求导求梯度 step2：求梯度平均值 step3：更新参数 优缺点 优点 算法简洁，学习率设定得到可以收敛到全局最优点或局部最优点 缺点 对学习率敏感：过小收敛速度慢，过大会越过 迭代过程不变，算法卡在鞍点 误判，提前结束迭代，进入局部最小值 ==主要是对梯度和学习率的改变==，因此优化主要就是针对这两个方面 优化 Link to heading 梯度 Link to heading a. 动量Momentum Link to heading 让参数具有惯性 优点 在正确的方向加速收敛 跳出局部最小值 对比 不带动量的传统梯度下降 因为x1和x2系数不同，因此梯度值相差一个量级，因此x2更新幅度会大于x1 结果：x2收敛快得多，x1过慢 同上，提高学习率 带动量的传统梯度下降 ==结果：动量会自动调整更新的幅度，不会过快，也不会过慢== 学习率 Link to heading a. Adagrad - 自适应学习率优化算法 Link to heading 思想 - 对不同的参数设置不同的学习率 核心思想就是如果梯度一直很大，则学习率就小一点，反之亦然 b. RMSProp - root mean square propagation 均方根传播 Link to heading 在adagrad基础进一步优化，多了一个衰减系数来调整学习率，类似==动量==的思想 终极 - Adam Link to heading 思想 对梯度和学习率的优化做了一个整合">
+
+<meta property="og:url" content="http://localhost:1313/posts/cs/ai/ai%E5%9F%BA%E7%A1%80/%E4%BC%98%E5%8C%96%E5%99%A8/">
+	<meta property="og:site_name" content="Chril">
+	<meta property="og:title" content="优化器">
+	<meta property="og:description" content="基础 - 梯度下降法 Link to heading 设定学习率，参数沿梯度反方向移动 三种形式 BGD(batch)：所有样本 SGD(stochastic)：单个样本 MBGD(mini-batch)：小部分样本，设定batch_size 方法 step1：求导求梯度 step2：求梯度平均值 step3：更新参数 优缺点 优点 算法简洁，学习率设定得到可以收敛到全局最优点或局部最优点 缺点 对学习率敏感：过小收敛速度慢，过大会越过 迭代过程不变，算法卡在鞍点 误判，提前结束迭代，进入局部最小值 ==主要是对梯度和学习率的改变==，因此优化主要就是针对这两个方面 优化 Link to heading 梯度 Link to heading a. 动量Momentum Link to heading 让参数具有惯性 优点 在正确的方向加速收敛 跳出局部最小值 对比 不带动量的传统梯度下降 因为x1和x2系数不同，因此梯度值相差一个量级，因此x2更新幅度会大于x1 结果：x2收敛快得多，x1过慢 同上，提高学习率 带动量的传统梯度下降 ==结果：动量会自动调整更新的幅度，不会过快，也不会过慢== 学习率 Link to heading a. Adagrad - 自适应学习率优化算法 Link to heading 思想 - 对不同的参数设置不同的学习率 核心思想就是如果梯度一直很大，则学习率就小一点，反之亦然 b. RMSProp - root mean square propagation 均方根传播 Link to heading 在adagrad基础进一步优化，多了一个衰减系数来调整学习率，类似==动量==的思想 终极 - Adam Link to heading 思想 对梯度和学习率的优化做了一个整合">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-05-31T00:00:00+08:00">
+		<meta property="article:modified_time" content="2022-05-31T00:00:00+08:00">
+
+
+
+
+<link rel="canonical" href="http://localhost:1313/posts/cs/ai/ai%E5%9F%BA%E7%A1%80/%E4%BC%98%E5%8C%96%E5%99%A8/">
+
+
+<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+
+  
+  
+  <link rel="stylesheet" href="/css/coder.css" media="screen">
+
+
+
+
+
+
+  
+    
+    
+    <link rel="stylesheet" href="/css/coder-dark.css" media="screen">
+  
+
+
+
+ 
+  
+    
+    <link rel="stylesheet" href="/css/custom.css" media="screen">
+  
+
+
+
+
+
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
+
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+
+
+
+
+
+
+
+</head>
+
+
+
+
+
+
+<body class="preload-transitions colorscheme-auto">
+  
+<div class="float-container">
+    <a id="dark-mode-toggle" class="colorscheme-toggle">
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+    </a>
+</div>
+
+
+  <main class="wrapper">
+    <nav class="navigation">
+  <section class="container">
+    
+    <a class="navigation-title" href="http://localhost:1313/">
+      Chril
+    </a>
+    
+    
+      <input type="checkbox" id="menu-toggle" />
+      <label class="menu-button float-right" for="menu-toggle">
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
+      </label>
+      <ul class="navigation-list">
+        
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/posts/">Blog</a>
+            </li>
+          
+            <li class="navigation-item">
+              <a class="navigation-link " href="/Category/">Category</a>
+            </li>
+          
+        
+        
+      </ul>
+    
+  </section>
+</nav>
+
+
+    <div class="content">
+      
+  <section class="container post">
+    <article>
+      <header>
+        <div class="post-title">
+          <h1 class="title">
+            <a class="title-link" href="http://localhost:1313/posts/cs/ai/ai%E5%9F%BA%E7%A1%80/%E4%BC%98%E5%8C%96%E5%99%A8/">
+              优化器
+            </a>
+          </h1>
+        </div>
+        <div class="post-meta">
+          <div class="date">
+            <span class="posted-on">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+              <time datetime="2022-05-31T00:00:00&#43;08:00">
+                May 31, 2022
+              </time>
+            </span>
+            <span class="reading-time">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              One-minute read
+            </span>
+          </div>
+          
+          <div class="categories">
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="/categories/ai/">Ai</a></div>
+
+          
+        </div>
+      </header>
+
+      
+
+
+      <div class="post-content">
+        
+        <p><img src="Pasted%20image%2020250917161033.png" alt=""></p>
+<h1 id="基础---梯度下降法">
+  基础 - 梯度下降法
+  <a class="heading-link" href="#%e5%9f%ba%e7%a1%80---%e6%a2%af%e5%ba%a6%e4%b8%8b%e9%99%8d%e6%b3%95">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<ul>
+<li>设定学习率，参数沿梯度反方向移动
+<img src="Pasted%20image%2020250918160810.png" alt=""></li>
+<li>三种形式
+BGD(batch)：所有样本
+SGD(stochastic)：单个样本
+<em>MBGD(mini-batch)</em>：小部分样本，设定batch_size</li>
+<li>方法
+step1：求导求梯度
+step2：求梯度平均值
+step3：更新参数</li>
+<li>优缺点
+<ul>
+<li>优点
+算法简洁，学习率设定得到可以收敛到全局最优点或局部最优点</li>
+<li>缺点
+对学习率敏感：过小收敛速度慢，过大会越过
+迭代过程不变，算法卡在鞍点
+<img src="Pasted%20image%2020250918162457.png" alt="">
+误判，提前结束迭代，进入局部最小值
+==主要是对梯度和学习率的改变==，因此优化主要就是针对这两个方面</li>
+</ul>
+</li>
+</ul>
+<h1 id="优化">
+  优化
+  <a class="heading-link" href="#%e4%bc%98%e5%8c%96">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<h2 id="梯度">
+  梯度
+  <a class="heading-link" href="#%e6%a2%af%e5%ba%a6">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="a-动量momentum">
+  a. 动量Momentum
+  <a class="heading-link" href="#a-%e5%8a%a8%e9%87%8fmomentum">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li>让参数具有惯性
+<img src="Pasted%20image%2020250918163902.png" alt=""></li>
+<li>优点
+在正确的方向加速收敛
+跳出局部最小值</li>
+<li>对比
+<ol>
+<li>不带动量的传统梯度下降
+<img src="Pasted%20image%2020250918164454.png" alt="">
+因为x1和x2系数不同，因此梯度值相差一个量级，因此x2更新幅度会大于x1
+<img src="Screenshot%202025-09-18%20at%2016.41.42.png" alt="">
+结果：x2收敛快得多，x1过慢</li>
+<li>同上，提高学习率
+<img src="Pasted%20image%2020250918164806.png" alt=""></li>
+<li>带动量的传统梯度下降
+<img src="Screenshot%202025-09-18%20at%2016.46.22.png" alt=""></li>
+</ol>
+<ul>
+<li>==结果：动量会自动调整更新的幅度，不会过快，也不会过慢==</li>
+</ul>
+</li>
+</ul>
+<h2 id="学习率">
+  学习率
+  <a class="heading-link" href="#%e5%ad%a6%e4%b9%a0%e7%8e%87">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h2>
+<h3 id="a-adagrad---自适应学习率优化算法">
+  a. Adagrad - 自适应学习率优化算法
+  <a class="heading-link" href="#a-adagrad---%e8%87%aa%e9%80%82%e5%ba%94%e5%ad%a6%e4%b9%a0%e7%8e%87%e4%bc%98%e5%8c%96%e7%ae%97%e6%b3%95">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li>思想 - 对不同的参数设置不同的学习率
+<img src="Pasted%20image%2020250918170507.png" alt="">
+核心思想就是如果梯度一直很大，则学习率就小一点，反之亦然</li>
+</ul>
+<h3 id="b-rmsprop---root-mean-square-propagation-均方根传播">
+  b. RMSProp - root mean square propagation 均方根传播
+  <a class="heading-link" href="#b-rmsprop---root-mean-square-propagation-%e5%9d%87%e6%96%b9%e6%a0%b9%e4%bc%a0%e6%92%ad">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h3>
+<ul>
+<li>在adagrad基础进一步优化，多了一个衰减系数来调整学习率，类似==动量==的思想
+<img src="Screenshot%202025-09-18%20at%2017.09.13.png" alt=""></li>
+</ul>
+<h1 id="终极---adam">
+  终极 - Adam
+  <a class="heading-link" href="#%e7%bb%88%e6%9e%81---adam">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
+    <span class="sr-only">Link to heading</span>
+  </a>
+</h1>
+<ul>
+<li>思想
+对梯度和学习率的优化做了一个整合
+<img src="Pasted%20image%2020250918171644.png" alt="">
+<img src="Pasted%20image%2020250918171704.png" alt=""></li>
+</ul>
+
+      </div>
+
+
+      <footer>
+        
+
+
+        <div id="disqus_thread"></div>
+<script>
+  window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "yourdiscussshortname" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+    
+    document.addEventListener('themeChanged', function (e) { 
+        if (document.readyState == 'complete') {
+          DISQUS.reset({ reload: true, config: disqus_config });
+        }
+    });
+</script>
+        
+        
+        
+        
+        
+        
+      </footer>
+    </article>
+
+    
+  </section>
+
+    </div>
+
+    <footer class="footer">
+  <section class="container">
+    ©
+    
+      2022 -
+    
+    2026
+     Chril 
+    ·
+    
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    
+  </section>
+</footer>
+
+  </main>
+
+  
+
+  
+  
+  <script src="/js/coder.js"></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+</body>
+
+</html>
